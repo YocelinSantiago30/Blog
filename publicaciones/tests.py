@@ -46,3 +46,9 @@ class PruebasBlog(TestCase):
         self.assertEqual(sin_respuesta.status_code, 404)
         self.assertContains(respuesta, "Un buen título")
         self.assertTemplateUsed(respuesta, "publicacion_detalle.html")
+
+    
+    def test_enlace_volver_al_inicio(self):
+        respuesta = self.client.get(self.publicacion.get_absolute_url())
+        self.assertContains(respuesta, "Volver al inicio")
+        self.assertContains(respuesta, f'href="{reverse("inicio")}"')
