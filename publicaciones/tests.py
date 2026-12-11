@@ -87,3 +87,12 @@ class PruebasBlog(TestCase):
         )
         self.assertRedirects(respuesta, reverse("inicio"))
         self.assertFalse(Publicacion.objects.filter(pk=self.publicacion.pk).exists())
+
+    def test_vista_eliminar_publicacion_get(self):
+        respuesta = self.client.get(
+            reverse("publicacion_eliminar", kwargs={"pk": self.publicacion.pk})
+        )
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertContains(respuesta, "¿Seguro que quieres eliminar")
+        self.assertTemplateUsed(respuesta, "publicacion_eliminar.html")
+        self.assertTrue(Publicacion.objects.filter(pk=self.publicacion.pk).exists())
