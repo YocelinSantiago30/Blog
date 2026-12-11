@@ -49,3 +49,24 @@ main {
   color: #64748b;
   font-size: 14px;
 }
+
+
+.pie {
+  background: #24467b;
+  color: #ffffff;
+  text-align: center;
+  padding: 16px;
+  font-size: 14px;
+}
+
+.volver {
+  display: inline-block;
+  margin-top: 8px;
+  color: #24467b;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.volver:hover {
+  text-decoration: underline;
+}
