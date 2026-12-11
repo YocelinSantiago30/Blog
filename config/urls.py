@@ -1,8 +1,10 @@
 # config/urls.py
 from django.contrib import admin
-from django.urls import path, include  # nuevo
+from django.urls import path, include
 
 urlpatterns = [
     path("admin/", admin.site.urls),
-    path("", include("publicaciones.urls")),  # nuevo
+    path("cuentas/", include("django.contrib.auth.urls")),
+    path("cuentas/", include("cuentas.urls")),
+    path("", include("publicaciones.urls")),
 ]
