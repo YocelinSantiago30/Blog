@@ -128,3 +128,10 @@ h1 {
 .acciones a {
   margin-right: 16px;
 }
+
+.ayuda {
+  display: block;
+  color: #64748b;
+  font-size: 13px;
+  margin-top: 4px;
+}
