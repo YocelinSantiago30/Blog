@@ -106,3 +106,23 @@ class PruebasBlog(TestCase):
         self.assertContains(respuesta, "¿Seguro que quieres eliminar")
         self.assertTemplateUsed(respuesta, "publicacion_eliminar.html")
         self.assertTrue(Publicacion.objects.filter(pk=self.publicacion.pk).exists())
+
+
+    def test_eliminar_publicacion_requiere_sesion(self):
+        url = reverse("publicacion_eliminar", kwargs={"pk": self.publicacion.pk})
+        respuesta = self.client.post(url)
+        self.assertRedirects(respuesta, f"/cuentas/login/?next={url}")
+        self.assertTrue(Publicacion.objects.filter(pk=self.publicacion.pk).exists())
+
+    def test_botones_solo_para_el_autor(self):
+        url_detalle = self.publicacion.get_absolute_url()
+        url_editar = reverse("publicacion_editar", kwargs={"pk": self.publicacion.pk})
+        otro = get_user_model().objects.create_user(username="otro", password="secreto")
+        self.client.force_login(otro)
+        self.assertNotContains(self.client.get(url_detalle), url_editar)
+        self.client.force_login(self.usuario)
+        self.assertContains(self.client.get(url_detalle), url_editar)
+
+    def test_mensaje_inicio_sin_sesion(self):
+        respuesta = self.client.get(reverse("inicio"))
+        self.assertContains(respuesta, "Regístrate")

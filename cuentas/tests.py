@@ -14,7 +14,7 @@ class PruebasRegistro(TestCase):
         self.assertEqual(respuesta.status_code, 200)
         self.assertTemplateUsed(respuesta, "registration/registro.html")
 
-    def test_formulario_registro(self):
+    def test_formulario_registro_inicia_sesion(self):
         respuesta = self.client.post(
             reverse("registro"),
             {
@@ -23,9 +23,12 @@ class PruebasRegistro(TestCase):
                 "password2": "Clave-segura-2026",
             },
         )
-        self.assertRedirects(respuesta, reverse("login"))
+        self.assertRedirects(respuesta, reverse("inicio"))
         self.assertEqual(get_user_model().objects.count(), 1)
         self.assertEqual(get_user_model().objects.first().username, "nuevousuario")
+        self.assertIn("_auth_user_id", self.client.session)
+        respuesta = self.client.get(reverse("inicio"))
+        self.assertContains(respuesta, "Hola, nuevousuario")
 
 
 class PruebasSesion(TestCase):
